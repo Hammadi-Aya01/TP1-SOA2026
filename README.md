@@ -39,7 +39,6 @@ Le fichier `restaurant.xsd` décrit la structure attendue :
 - **Contenu simple avec attribut** : `CategorieType` (texte + attribut `id`) via `xs:simpleContent` / `xs:extension`.
 - **Type simple restreint** : `PrixType` = décimal strictement positif (`minExclusive 0`).
 - **Types prédéfinis** : `xs:boolean` (disponible, promotion), `xs:positiveInteger` (table, quantité), `xs:date` (date).
-- **Contraintes d'intégrité** : `xs:ID` / `xs:IDREF`, et `xs:key` / `xs:keyref` pour garantir qu'un plat référence une catégorie existante et qu'une ligne de commande référence un plat existant.
 - `maxOccurs="unbounded"` pour les listes (catégories, plats, ingrédients, commandes, lignes).
 
 ## 4. Projet Maven (pom.xml)
