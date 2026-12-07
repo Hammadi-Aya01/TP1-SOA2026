@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<restaurant nom="Dar Sfax" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="restaurant.xsd">
+
+    <categories>
+        <categorie id="C1">Entrée</categorie>
+        <categorie id="C2">Plat principal</categorie>
+        <categorie id="C3">Dessert</categorie>
+    </categories>
+
+    <plats>
+        <plat id="P1" categorie="C1" promotion="false">
+            <nom>Brik à l'oeuf</nom>
+            <prix>3.5</prix>
+            <disponible>true</disponible>
+            <ingredients>
+                <ingredient>Feuille de malsouka</ingredient>
+                <ingredient>Oeuf</ingredient>
+                <ingredient>Thon</ingredient>
+            </ingredients>
+        </plat>
+        <plat id="P2" categorie="C1" promotion="true">
+            <nom>Salade méchouia</nom>
+            <prix>6.0</prix>
+            <disponible>true</disponible>
+            <ingredients>
+                <ingredient>Poivron</ingredient>
+                <ingredient>Tomate</ingredient>
+                <ingredient>Ail</ingredient>
+            </ingredients>
+        </plat>
+        <plat id="P3" categorie="C2" promotion="false">
+            <nom>Couscous au poisson</nom>
+            <prix>22.0</prix>
+            <disponible>true</disponible>
+            <ingredients>
+                <ingredient>Semoule</ingredient>
+                <ingredient>Mérou</ingredient>
+                <ingredient>Légumes</ingredient>
+            </ingredients>
+        </plat>
+        <plat id="P4" categorie="C2" promotion="true">
+            <nom>Ojja merguez</nom>
+            <prix>14.0</prix>
+            <disponible>false</disponible>
+            <ingredients>
+                <ingredient>Merguez</ingredient>
+                <ingredient>Oeuf</ingredient>
+                <ingredient>Tomate</ingredient>
+            </ingredients>
+        </plat>
+        <plat id="P5" categorie="C3" promotion="false">
+            <nom>Assida zgougou</nom>
+            <prix>8.0</prix>
+            <disponible>true</disponible>
+            <ingredients>
+                <ingredient>Zgougou</ingredient>
+                <ingredient>Crème</ingredient>
+                <ingredient>Fruits secs</ingredient>
+            </ingredients>
+        </plat>
+    </plats>
+
+    <commandes>
+        <commande id="CMD1" table="3" date="2025-10-15">
+            <ligne plat="P1" quantite="2"/>
+            <ligne plat="P3" quantite="2"/>
+        </commande>
+        <commande id="CMD2" table="5" date="2025-10-15">
+            <ligne plat="P2" quantite="1"/>
+            <ligne plat="P5" quantite="3"/>
+        </commande>
+    </commandes>
+</restaurant>
+

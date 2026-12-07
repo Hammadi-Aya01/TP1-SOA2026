@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Élément racine -->
+    <xs:element name="restaurant">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="categories" type="CategoriesType"/>
+                <xs:element name="plats" type="PlatsType"/>
+                <xs:element name="commandes" type="CommandesType"/>
+            </xs:sequence>
+            <xs:attribute name="nom" type="xs:string" use="required"/>
+        </xs:complexType>
+        <!-- Clés et références -->
+        <xs:key name="cleCategorie">
+            <xs:selector xpath="categories/categorie"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="clePlat">
+            <xs:selector xpath="plats/plat"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:keyref name="refCategorie" refer="cleCategorie">
+            <xs:selector xpath="plats/plat"/>
+            <xs:field xpath="@categorie"/>
+        </xs:keyref>
+        <xs:keyref name="refPlat" refer="clePlat">
+            <xs:selector xpath="commandes/commande/ligne"/>
+            <xs:field xpath="@plat"/>
+        </xs:keyref>
+    </xs:element>
+
+    <!-- Catégories -->
+    <xs:complexType name="CategoriesType">
+        <xs:sequence>
+            <xs:element name="categorie" type="CategorieType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CategorieType">
+        <xs:simpleContent>
+            <xs:extension base="xs:string">
+                <xs:attribute name="id" type="xs:ID" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- Plats -->
+    <xs:complexType name="PlatsType">
+        <xs:sequence>
+            <xs:element name="plat" type="PlatType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="PlatType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prix" type="PrixType"/>
+            <xs:element name="disponible" type="xs:boolean"/>
+            <xs:element name="ingredients">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="ingredient" type="xs:string" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="categorie" type="xs:IDREF" use="required"/>
+        <xs:attribute name="promotion" type="xs:boolean" default="false"/>
+    </xs:complexType>
+
+    <xs:simpleType name="PrixType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Commandes -->
+    <xs:complexType name="CommandesType">
+        <xs:sequence>
+            <xs:element name="commande" type="CommandeType" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="CommandeType">
+        <xs:sequence>
+            <xs:element name="ligne" type="LigneType" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="table" type="xs:positiveInteger" use="required"/>
+        <xs:attribute name="date" type="xs:date" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="LigneType">
+        <xs:attribute name="plat" type="xs:IDREF" use="required"/>
+        <xs:attribute name="quantite" type="xs:positiveInteger" use="required"/>
+    </xs:complexType>
+</xs:schema>
