@@ -6,7 +6,7 @@
 ## 1. Structure du projet
 
 ```
-tp1-xml-xpath/
+tp1/
 ├── pom.xml
 ├── README.md
 └── src/main/
@@ -106,9 +106,6 @@ Plats contenant de l'oeuf :
 Nombre total de plats : 5
 Plat le plus cher : Couscous au poisson
 ```
-
-**Test d'un document invalide :** si on met par exemple `<prix>-8</prix>`, la validation affiche :
-
 ```
 Le document XML est INVALIDE : cvc-minExclusive-valid: Value '-8' is not facet-valid with respect to minExclusive '0.0' for type 'PrixType'.
 ```
